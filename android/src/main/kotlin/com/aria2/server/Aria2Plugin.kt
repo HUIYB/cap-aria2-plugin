@@ -9,14 +9,21 @@ import com.getcapacitor.PluginMethod
 @CapacitorPlugin(name = "Aria2")
 class Aria2Plugin : Plugin() {
 
-    private val implementation = Aria2()
-
+    private val manager = Aria2()
+    override fun load() {
+        super.load()
+        manager.load(context)
+    }
+    @PluginMethod
+    fun start(call: PluginCall){
+        manager.start(context,call)
+    }
     @PluginMethod
     fun echo(call: PluginCall) {
         val value = call.getString("value")
 
         val ret = JSObject().apply {
-            put("value", implementation.echo(value))
+            put("value", manager.echo(value))
         }
         call.resolve(ret)
     }
